@@ -4,11 +4,11 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        paper: "#fbfbf9",
-        "paper-alt": "#f3f4f1",
+        paper: "#0b1628",
+        "paper-alt": "#0e1e38",
         ink: "#0f1b2d",
-        brand: "#1d4e89",
-        "brand-dark": "#163c6b",
+        brand: "#60a5fa",
+        "brand-dark": "#3b82f6",
       },
       fontFamily: {
         sans: ['"Inter"', "system-ui", "sans-serif"],

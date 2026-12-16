@@ -7,12 +7,12 @@ html {
 }
 
 body {
-  @apply bg-paper text-slate-800 antialiased;
+  @apply bg-paper text-slate-200 antialiased;
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 ::selection {
-  background: rgba(29, 78, 137, 0.18);
+  background: rgba(96, 165, 250, 0.3);
 }
 
 /* Hero background */
@@ -106,8 +106,8 @@ body {
 }
 .card-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 40px -18px rgba(15, 27, 45, 0.28);
-  border-color: rgba(29, 78, 137, 0.35);
+  box-shadow: 0 18px 45px -18px rgba(56, 189, 248, 0.35);
+  border-color: rgba(125, 211, 252, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {

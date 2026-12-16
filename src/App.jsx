@@ -72,6 +72,7 @@ const PUBLICATIONS = [
       "Transfer Learning with ResNet50 for Multi-Class Brain Tumor Classification from MRI Images",
     venue: "GSTMC-26",
     type: "Abstract Published",
+    award: "3rd Position",
     summary:
       "Applied an ImageNet-pretrained (frozen) ResNet50 to classify brain MRI scans into four classes (glioma, meningioma, pituitary tumour, no tumour) on a held-out set of 1,600 images.",
     metrics: ["82.81% test accuracy", "0.8246 macro F1"],
@@ -82,7 +83,6 @@ const PUBLICATIONS = [
       "An Explainable Deep Learning Framework for Multi-Class IoT Cyberattack Detection Using Network Traffic Features",
     venue: "GSTMC-26",
     type: "Abstract Published",
-    award: "3rd Position",
     summary:
       "Built a deep neural network (128 → 64 → 32, BatchNorm, Dropout) for 29-class IoT attack detection on a CICIoT2023 subset of 14,164 samples.",
     metrics: ["78.93% test accuracy", "74.57% weighted F1"],
@@ -364,7 +364,7 @@ function Section({ id, eyebrow, title, children, alt = false }) {
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-brand mb-2">
             {eyebrow}
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-ink">{title}</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-white">{title}</h2>
           <div className="mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-brand to-sky-400" />
         </Reveal>
         {children}
@@ -375,7 +375,7 @@ function Section({ id, eyebrow, title, children, alt = false }) {
 
 function Tag({ children }) {
   return (
-    <span className="inline-block text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-full px-2.5 py-1 hover:border-brand/40 hover:text-brand hover:bg-sky-50 transition-colors">
+    <span className="inline-block text-xs font-medium text-slate-300 bg-white/[0.04] border border-white/10 rounded-full px-2.5 py-1 hover:border-sky-400/50 hover:text-sky-300 hover:bg-white/10 transition-colors">
       {children}
     </span>
   );
@@ -407,14 +407,14 @@ function Navbar({ active }) {
     <nav
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         light
-          ? "bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm"
+          ? "bg-[#0b1628]/85 backdrop-blur-md border-b border-white/10 shadow-sm"
           : "bg-transparent"
       }`}
     >
       <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className={`font-serif text-lg flex items-center gap-2 ${light ? "text-ink" : "text-white"}`}
+          className={`font-serif text-lg flex items-center gap-2 ${light ? "text-white" : "text-white"}`}
         >
           <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 text-white text-sm font-sans font-bold flex items-center justify-center shadow">
             MH
@@ -428,8 +428,8 @@ function Navbar({ active }) {
               onClick={() => go(l.id)}
               className={`relative px-3 py-2 text-sm rounded-md transition-colors ${
                 active === l.id
-                  ? light ? "text-brand font-semibold" : "text-white font-semibold"
-                  : light ? "text-slate-600 hover:text-ink" : "text-slate-300 hover:text-white"
+                  ? light ? "text-white font-semibold" : "text-white font-semibold"
+                  : light ? "text-slate-300 hover:text-white" : "text-slate-300 hover:text-white"
               }`}
             >
               {l.label}
@@ -449,7 +449,7 @@ function Navbar({ active }) {
         </div>
         <button
           onClick={() => setOpen(!open)}
-          className={`lg:hidden p-2 ${light ? "text-slate-700" : "text-white"}`}
+          className={`lg:hidden p-2 ${light ? "text-slate-300" : "text-white"}`}
           aria-label="Toggle menu"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -462,13 +462,13 @@ function Navbar({ active }) {
         </button>
       </div>
       {open && (
-        <div className="lg:hidden border-t border-slate-200 bg-white px-5 py-3 space-y-1">
+        <div className="lg:hidden border-t border-white/10 bg-[#0b1628] px-5 py-3 space-y-1">
           {NAV_LINKS.map((l) => (
             <button
               key={l.id}
               onClick={() => go(l.id)}
               className={`block w-full text-left px-3 py-2.5 rounded-md text-sm ${
-                active === l.id ? "bg-brand/10 text-brand font-semibold" : "text-slate-700"
+                active === l.id ? "bg-brand/10 text-brand font-semibold" : "text-slate-300"
               }`}
             >
               {l.label}
@@ -612,7 +612,7 @@ function About() {
   return (
     <Section id="about" eyebrow="Profile" title="About">
       <div className="grid md:grid-cols-[1.6fr,1fr] gap-10">
-        <div className="space-y-4 text-slate-700 leading-relaxed">
+        <div className="space-y-4 text-slate-300 leading-relaxed">
           <p>
             I study Software Engineering at Kohsar University Murree. My main interest is
             artificial intelligence, especially machine learning, deep learning and computer
@@ -632,22 +632,22 @@ function About() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-6">
-          <h3 className="text-xs font-semibold tracking-[0.18em] uppercase text-slate-500 mb-4">
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-6">
+          <h3 className="text-xs font-semibold tracking-[0.18em] uppercase text-slate-400 mb-4">
             Education
           </h3>
-          <p className="font-serif text-lg text-ink leading-snug">
+          <p className="font-serif text-lg text-white leading-snug">
             BS Software Engineering
           </p>
-          <p className="text-slate-700">Kohsar University Murree (KUM)</p>
-          <p className="text-sm text-slate-500 mt-1">Murree, Pakistan · Aug 2023 – Present</p>
+          <p className="text-slate-300">Kohsar University Murree (KUM)</p>
+          <p className="text-sm text-slate-400 mt-1">Murree, Pakistan · Aug 2023 – Present</p>
           <div className="mt-4 inline-flex items-baseline gap-2 rounded-md bg-brand/10 px-3 py-1.5">
-            <span className="text-sm text-slate-600">CGPA</span>
+            <span className="text-sm text-slate-300">CGPA</span>
             <span className="font-semibold text-brand">3.92 / 4.00</span>
           </div>
-          <div className="mt-6 pt-5 border-t border-slate-200 space-y-1 text-sm text-slate-600">
-            <p><span className="font-medium text-ink">Languages:</span> English, Urdu</p>
-            <p><span className="font-medium text-ink">Interests:</span> AI & technology, environmental activism, cricket</p>
+          <div className="mt-6 pt-5 border-t border-white/10 space-y-1 text-sm text-slate-300">
+            <p><span className="font-medium text-white">Languages:</span> English, Urdu</p>
+            <p><span className="font-medium text-white">Interests:</span> AI & technology, environmental activism, cricket</p>
           </div>
         </div>
       </div>
@@ -680,15 +680,15 @@ function Research() {
       <div className="grid sm:grid-cols-2 gap-5">
         {RESEARCH_AREAS.map((r, i) => (
           <Reveal key={r.title} delay={i * 90}>
-            <div className="card-lift group relative h-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-6">
+            <div className="card-lift group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6">
               <div className={`absolute -right-10 -top-10 w-32 h-32 rounded-full bg-gradient-to-br ${AREA_STYLE[i].grad} opacity-10 group-hover:opacity-20 transition-opacity`} />
               <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${AREA_STYLE[i].grad} text-white flex items-center justify-center shadow-lg`}>
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.6} viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d={AREA_STYLE[i].path} />
                 </svg>
               </div>
-              <h3 className="mt-4 font-semibold text-ink text-lg">{r.title}</h3>
-              <p className="mt-2 text-slate-600 text-sm leading-relaxed">{r.text}</p>
+              <h3 className="mt-4 font-semibold text-white text-lg">{r.title}</h3>
+              <p className="mt-2 text-slate-300 text-sm leading-relaxed">{r.text}</p>
             </div>
           </Reveal>
         ))}
@@ -709,29 +709,29 @@ function Publications() {
         {PUBLICATIONS.map((p, i) => (
           <li key={p.title}>
             <Reveal delay={i * 70}>
-            <article className="card-lift relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 pl-7">
+            <article className="card-lift relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 pl-7">
               <span className={`absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b ${p.award ? "from-amber-400 to-orange-500" : "from-sky-400 to-indigo-500"}`} />
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="font-serif text-sm font-semibold text-slate-400">[{i + 1}]</span>
                 <span className="text-xs font-semibold text-brand bg-brand/10 rounded px-2 py-0.5">
                   {p.venue}
                 </span>
-                <span className="text-xs text-slate-500">{p.type}</span>
+                <span className="text-xs text-slate-400">{p.type}</span>
                 {p.award && (
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-800 bg-amber-100 rounded px-2 py-0.5">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-300 bg-amber-400/15 ring-1 ring-amber-400/30 rounded px-2 py-0.5">
                     {Icon.award} {p.award}
                   </span>
                 )}
               </div>
-              <h3 className="font-serif text-lg sm:text-xl text-ink leading-snug">{p.title}</h3>
-              <p className="mt-3 text-slate-700 text-sm leading-relaxed">{p.summary}</p>
+              <h3 className="font-serif text-lg sm:text-xl text-white leading-snug">{p.title}</h3>
+              <p className="mt-3 text-slate-300 text-sm leading-relaxed">{p.summary}</p>
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 {p.metrics.map((m) => (
-                  <span key={m} className="text-xs font-semibold text-ink bg-slate-100 rounded px-2 py-1">
+                  <span key={m} className="text-xs font-semibold text-white bg-white/10 rounded px-2 py-1">
                     {m}
                   </span>
                 ))}
-                <span className="mx-1 h-4 w-px bg-slate-200" />
+                <span className="mx-1 h-4 w-px bg-white/15" />
                 {p.tags.map((t) => (
                   <Tag key={t}>{t}</Tag>
                 ))}
@@ -751,16 +751,16 @@ function Projects() {
       <div className="space-y-12">
         {PROJECT_GROUPS.map((g) => (
           <div key={g.group}>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-4">
               {g.group}
             </h3>
             <div className="grid md:grid-cols-2 gap-5">
               {g.items.map((p, i) => (
                 <Reveal key={p.title} delay={(i % 2) * 90}>
-                <div className="card-lift group relative h-full flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6">
+                <div className="card-lift group relative h-full flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6">
                   <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
-                  <h4 className="font-semibold text-ink text-lg group-hover:text-brand transition-colors">{p.title}</h4>
-                  <ul className="mt-3 space-y-2 text-sm text-slate-600 leading-relaxed flex-1">
+                  <h4 className="font-semibold text-white text-lg group-hover:text-brand transition-colors">{p.title}</h4>
+                  <ul className="mt-3 space-y-2 text-sm text-slate-300 leading-relaxed flex-1">
                     {p.points.map((pt) => (
                       <li key={pt} className="flex gap-2">
                         <span className="mt-2 h-1 w-1 rounded-full bg-brand flex-shrink-0" />
@@ -780,7 +780,7 @@ function Projects() {
           </div>
         ))}
       </div>
-      <p className="mt-10 text-sm text-slate-600">
+      <p className="mt-10 text-sm text-slate-300">
         More code is on{" "}
         <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="text-brand font-medium underline underline-offset-2">
           GitHub
@@ -794,13 +794,13 @@ function Projects() {
 function Leadership() {
   return (
     <Section id="experience" eyebrow="Beyond the lab" title="Leadership & Service">
-      <div className="relative border-l border-slate-200 ml-2 space-y-8">
+      <div className="relative border-l border-white/10 ml-2 space-y-8">
         {LEADERSHIP.map((l, i) => (
           <Reveal key={l.org} delay={i * 90} className="relative pl-8">
             <span className="absolute -left-[9px] top-1 h-4 w-4 rounded-full bg-gradient-to-br from-sky-400 to-indigo-500 ring-4 ring-paper" />
-            <h3 className="font-semibold text-ink text-lg">{l.role}</h3>
+            <h3 className="font-semibold text-white text-lg">{l.role}</h3>
             <p className="text-brand text-sm font-medium">{l.org}</p>
-            <ul className="mt-3 space-y-1.5 text-sm text-slate-600 leading-relaxed">
+            <ul className="mt-3 space-y-1.5 text-sm text-slate-300 leading-relaxed">
               {l.points.map((pt) => (
                 <li key={pt} className="flex gap-2">
                   <span className="mt-2 h-1 w-1 rounded-full bg-slate-400 flex-shrink-0" />
@@ -822,7 +822,7 @@ function Skills() {
         <div className="space-y-6">
           {SKILLS.map((s) => (
             <div key={s.title}>
-              <h3 className="text-sm font-semibold text-ink mb-2">{s.title}</h3>
+              <h3 className="text-sm font-semibold text-white mb-2">{s.title}</h3>
               <div className="flex flex-wrap gap-2">
                 {s.items.map((i) => (
                   <Tag key={i}>{i}</Tag>
@@ -832,15 +832,15 @@ function Skills() {
           ))}
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-6">
-          <h3 className="text-xs font-semibold tracking-[0.18em] uppercase text-slate-500 mb-4">
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-6">
+          <h3 className="text-xs font-semibold tracking-[0.18em] uppercase text-slate-400 mb-4">
             Certifications & Training
           </h3>
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-white/10">
             {CERTIFICATIONS.map((c) => (
               <li key={c.name} className="py-3 first:pt-0 last:pb-0">
-                <p className="text-sm font-medium text-ink leading-snug">{c.name}</p>
-                <p className="text-xs text-slate-500 mt-0.5">{c.issuer}</p>
+                <p className="text-sm font-medium text-white leading-snug">{c.name}</p>
+                <p className="text-xs text-slate-400 mt-0.5">{c.issuer}</p>
               </li>
             ))}
           </ul>
@@ -893,18 +893,18 @@ function Contact() {
         </div>
       </Reveal>
       <div className="grid md:grid-cols-[1fr,1.2fr] gap-10 items-start">
-        <p className="text-slate-700 leading-relaxed">
+        <p className="text-slate-300 leading-relaxed">
           I am open to graduate research positions and research collaborations in machine
           learning, computer vision and medical image analysis. Email is the best way to
           reach me, and I usually reply within a day.
         </p>
-        <ul className="rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
+        <ul className="rounded-xl border border-white/10 bg-white/[0.04] divide-y divide-white/10">
           {rows.map((r) => {
             const inner = (
               <>
                 <span className="text-brand">{r.icon}</span>
-                <span className="w-36 text-xs uppercase tracking-wider text-slate-500">{r.label}</span>
-                <span className="text-sm text-ink break-all">{r.value}</span>
+                <span className="w-36 text-xs uppercase tracking-wider text-slate-400">{r.label}</span>
+                <span className="text-sm text-white break-all">{r.value}</span>
               </>
             );
             return (
@@ -914,7 +914,7 @@ function Contact() {
                     href={r.href}
                     target={r.href.startsWith("http") ? "_blank" : undefined}
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 px-5 py-4 hover:bg-slate-50 transition-colors"
+                    className="flex items-center gap-3 px-5 py-4 hover:bg-white/5 transition-colors"
                   >
                     {inner}
                   </a>
@@ -961,7 +961,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-paper text-slate-800">
+    <div className="min-h-screen bg-paper text-slate-300">
       <Navbar active={active} />
       <Hero />
       <main>
