@@ -622,10 +622,10 @@ function Publications() {
     <Section id="publications" eyebrow="Peer-reviewed abstracts" title="Publications">
       <ol className="space-y-6">
         {PUBLICATIONS.map((p, i) => (
-          <li key={p.title} className="grid grid-cols-[2.25rem,1fr] gap-3">
-            <span className="font-serif text-xl text-slate-400 pt-0.5">[{i + 1}]</span>
+          <li key={p.title}>
             <article className="rounded-xl border border-slate-200 bg-white p-6 hover:border-brand/40 transition-colors">
               <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span className="font-serif text-sm font-semibold text-slate-400">[{i + 1}]</span>
                 <span className="text-xs font-semibold text-brand bg-brand/10 rounded px-2 py-0.5">
                   {p.venue}
                 </span>
