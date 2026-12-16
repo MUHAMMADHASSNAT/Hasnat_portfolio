@@ -4,25 +4,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        bg: "#0e142a",
-        "bg-alt": "#0e142a",
-        card: "#0e142a",
-        accent: "#6ee7b7",
+        paper: "#fbfbf9",
+        "paper-alt": "#f3f4f1",
+        ink: "#0f1b2d",
+        brand: "#1d4e89",
+        "brand-dark": "#163c6b",
       },
       fontFamily: {
-        sans: ['"Poppins"', "system-ui", "sans-serif"],
-      },
-      animation: {
-        "fade-in-up": "fadeInUp 0.6s ease-out forwards",
-      },
-      keyframes: {
-        fadeInUp: {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
+        sans: ['"Inter"', "system-ui", "sans-serif"],
+        serif: ['"Source Serif 4"', "Georgia", "serif"],
       },
     },
   },
   plugins: [],
 };
-

@@ -1,171 +1,417 @@
 import React, { useState, useEffect } from "react";
 
+/* ------------------------------------------------------------------ */
+/*  Content (all taken from the CV)                                    */
+/* ------------------------------------------------------------------ */
+
+const PROFILE = {
+  name: "Muhammad Hasnat",
+  role: "Undergraduate Researcher · Software Engineering",
+  affiliation: "Kohsar University Murree, Pakistan",
+  email: "muhammadhasnat1808@gmail.com",
+  phone: "+92 312 8595061",
+  whatsapp: "https://wa.me/923128595061",
+  linkedin: "https://www.linkedin.com/in/muhammad-hasnat-6053b02a7/",
+  github: "https://github.com/MUHAMMADHASSNAT",
+  cv: "/Muhammad_Hasnat_CV.pdf",
+};
+
 const NAV_LINKS = [
-  { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "tech-stack", label: "Tech Stack" },
-  { id: "portfolio", label: "Portfolio" },
+  { id: "research", label: "Research" },
+  { id: "publications", label: "Publications" },
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Leadership" },
+  { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ];
 
-const SOCIAL_LINKS = [
+const HIGHLIGHTS = [
+  { value: "3.92", label: "CGPA / 4.00" },
+  { value: "4", label: "Published abstracts" },
+  { value: "3rd", label: "Position, GSTMC-26" },
+  { value: "7th", label: "Semester, BS SE" },
+];
+
+const RESEARCH_AREAS = [
   {
-    name: "GitHub",
-    url: "https://github.com/MUHAMMADHASSNAT",
-    icon: (
-      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-      </svg>
-    ),
+    title: "Medical Image Analysis",
+    text: "Deep learning for diagnostic imaging: brain MRI tumour classification, transfer learning, and comparing CNNs, Vision Transformers and hybrid models.",
   },
   {
-    name: "LinkedIn",
-    url: "https://www.linkedin.com/in/muhammad-hasnat-6053b02a7",
-    icon: (
-      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-      </svg>
-    ),
+    title: "Computer Vision",
+    text: "Object detection and image classification with CNN, YOLO, DeepForest and ViT, including attention-map visualisation.",
+  },
+  {
+    title: "Trustworthy & Secure ML",
+    text: "Explainable deep learning for IoT intrusion detection, and machine learning for phishing URL detection from lexical features.",
+  },
+  {
+    title: "Smart Healthcare",
+    text: "Machine learning for clinical prediction and healthcare workflows (RCM, diagnostic imaging). I also follow human factors in driving.",
   },
 ];
 
-const TECH_CATEGORIES = [
+const INTEREST_TAGS = [
+  "Machine Learning",
+  "Deep Learning",
+  "Computer Vision",
+  "Medical Imaging",
+  "Natural Language Processing",
+  "Transfer Learning",
+  "Object Detection",
+  "Explainable AI",
+  "Large Language Models",
+  "RAG",
+  "AI Agents",
+];
+
+const PUBLICATIONS = [
   {
-    id: "languages",
-    title: "Languages & Markup",
-    icon: "</>",
-    color: "bg-gradient-to-br from-indigo-600/90 via-purple-600/90 to-slate-950",
-    technologies: ["C++", "JavaScript", "HTML", "CSS", "Python"],
+    title:
+      "Transfer Learning with ResNet50 for Multi-Class Brain Tumor Classification from MRI Images",
+    venue: "GSTMC-26",
+    type: "Abstract Published",
+    summary:
+      "Applied an ImageNet-pretrained (frozen) ResNet50 to classify brain MRI scans into four classes (glioma, meningioma, pituitary tumour, no tumour) on a held-out set of 1,600 images.",
+    metrics: ["82.81% test accuracy", "0.8246 macro F1"],
+    tags: ["Medical Imaging", "Transfer Learning", "CNN"],
   },
   {
-    id: "frameworks",
-    title: "Frameworks & Libraries",
-    icon: "⚛",
-    color: "bg-gradient-to-br from-emerald-500/90 via-teal-500/90 to-slate-950",
-    technologies: ["React.js", "Next.js", "Node.js/Express", "Django", "Tailwind CSS", "Bootstrap"],
+    title:
+      "An Explainable Deep Learning Framework for Multi-Class IoT Cyberattack Detection Using Network Traffic Features",
+    venue: "GSTMC-26",
+    type: "Abstract Published",
+    award: "3rd Position",
+    summary:
+      "Built a deep neural network (128 → 64 → 32, BatchNorm, Dropout) for 29-class IoT attack detection on a CICIoT2023 subset of 14,164 samples.",
+    metrics: ["78.93% test accuracy", "74.57% weighted F1"],
+    tags: ["Explainable AI", "Cybersecurity", "Deep Learning"],
   },
   {
-    id: "database",
-    title: "Database & Technology",
-    icon: "🗄",
-    color: "bg-gradient-to-br from-amber-500/90 via-orange-500/90 to-slate-950",
-    technologies: ["MySQL", "MongoDB", "REST APIs", "OpenAI API"],
+    title:
+      "Evaluating Machine Learning Models for Phishing URL Detection: An Empirical Study on Lexical URL Features",
+    venue: "GSTMC-26",
+    type: "Abstract Published",
+    summary:
+      "Compared Logistic Regression, Random Forest and XGBoost on 14 lexical URL features across 2,488 URLs.",
+    metrics: ["LR 82%", "RF 86%", "XGBoost 82.56%"],
+    tags: ["Machine Learning", "Cybersecurity"],
   },
   {
-    id: "tools",
-    title: "Tools & Platforms",
-    icon: "⚙",
-    color: "bg-gradient-to-br from-pink-500/90 via-rose-500/90 to-slate-950",
-    technologies: ["Visual Studio", "Git", "GitHub", "Linux"],
+    title:
+      "Convolutional Neural Networks, Vision Transformers and Hybrid Models in Medical Image Analysis: A Review",
+    venue: "GSTMC-26",
+    type: "Abstract Published",
+    summary:
+      "Reviewed 30+ studies (2022–2025) comparing CNNs, Vision Transformers and hybrid CNN–Transformer designs across classification, segmentation and registration. Identified gaps in external validation, benchmarking and class imbalance.",
+    metrics: ["30+ studies reviewed"],
+    tags: ["Review", "Vision Transformers", "Medical Imaging"],
   },
 ];
 
-const SKILL_ITEMS = [
+const PROJECT_GROUPS = [
   {
-    icon: (
-      <svg className="w-5 h-5 flex-shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-      </svg>
-    ),
-    text: "Proficient in: Designing and developing front-end and back-end applications using various tools",
+    group: "Computer Vision & Deep Learning",
+    items: [
+      {
+        title: "Tree Detection using YOLO",
+        points: [
+          "Trained and evaluated a YOLO-based object detector to detect and localise trees in images.",
+          "Prepared and annotated the dataset, tuned training parameters, and evaluated with precision, recall and mAP.",
+        ],
+        tech: ["YOLO", "Python", "Object Detection"],
+      },
+      {
+        title: "Image Classification with Vision Transformer (ViT)",
+        points: [
+          "Fine-tuned a pretrained ViT-B/16 in PyTorch and compared its accuracy against a baseline CNN.",
+          "Visualised attention maps to show which image regions drove the model's predictions.",
+        ],
+        tech: ["PyTorch", "ViT-B/16", "CNN"],
+      },
+    ],
   },
   {
-    icon: (
-      <svg className="w-5 h-5 flex-shrink-0 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z" />
-      </svg>
-    ),
-    text: "Problem-Solving: Sharpens problem-solving skills through regular practice on platforms like LeetCode",
+    group: "Data Science & Machine Learning",
+    items: [
+      {
+        title: "Heart Disease Analysis and Prediction",
+        points: [
+          "Analysed risk factors such as cholesterol and blood pressure using logistic regression and random forests.",
+          "Used feature importance to identify the strongest predictors of heart disease.",
+        ],
+        tech: ["Scikit-learn", "Random Forest", "Logistic Regression"],
+      },
+      {
+        title: "Disease Symptom Analysis and Prediction",
+        points: [
+          "Built Decision Tree and SVM models to predict diseases from symptoms (Kaggle dataset).",
+          "Studied symptom–disease relationships to support faster diagnosis.",
+        ],
+        tech: ["Decision Tree", "SVM", "Python"],
+      },
+      {
+        title: "Student Performance Data Analysis",
+        points: [
+          "Measured correlations between study habits, parental education and grades.",
+          "Found that students with higher parental education tend to score better in exams.",
+        ],
+        tech: ["Pandas", "Matplotlib"],
+      },
+      {
+        title: "E-commerce Sales Analysis",
+        points: [
+          "Identified sales trends, peak buying times and top-selling products.",
+          "Recommended targeted promotions for high-value customer segments.",
+        ],
+        tech: ["Pandas", "Seaborn"],
+      },
+    ],
   },
   {
-    icon: (
-      <svg className="w-5 h-5 flex-shrink-0 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-      </svg>
-    ),
-    text: "Design Excellence: Strong grasp of design principles, ensuring the creation of robust and efficient applications.",
-  },
-  {
-    icon: (
-      <svg className="w-5 h-5 flex-shrink-0 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-      </svg>
-    ),
-    text: "Effective Communicator: Clear and collaborative in team environments, ensuring seamless project execution",
+    group: "Web Development",
+    items: [
+      {
+        title: "Full-Stack E-Commerce Website",
+        points: [
+          "React frontend with a Node.js (Express) backend and MongoDB.",
+          "JWT authentication, product search, cart, Stripe payments, Redux state and Axios API calls.",
+        ],
+        tech: ["React", "Node.js", "Express", "MongoDB"],
+      },
+      {
+        title: "Metacodsar Web Application",
+        points: [
+          "Built and deployed a full-stack application with separate client, server and API layers on Vercel.",
+        ],
+        tech: ["Full Stack", "Vercel"],
+      },
+    ],
   },
 ];
 
-
-const PROJECTS = [
+const LEADERSHIP = [
   {
-    title: "E-Commerce Redis-Powered",
-    description: "A high-performance e-commerce platform powered by Redis for caching and real-time data management.",
-    image: "/projects/img1.png",
-    technologies: ["Node.js", "Express", "Redis", "MongoDB", "React"],
-    liveUrl: null,
-    githubUrl: "https://github.com/ArfanAbid/E-Commerce-RedisPowered",
+    org: "Green Youth Movement (GYM)",
+    role: "Vice President",
+    points: [
+      "Support organisational leadership, team coordination and youth engagement.",
+      "Contribute to environmental awareness campaigns and youth-led sustainability initiatives.",
+      "Plan and organise activities that promote environmental responsibility among students.",
+    ],
+  },
+  {
+    org: "Youth Environment Club (YEC)",
+    role: "Documentation Team In-Charge",
+    points: [
+      "Lead the documentation team: records, reporting and documentation of club activities.",
+      "Previously a Documentation Team Member, contributing to event records.",
+    ],
+  },
+  {
+    org: "TAYAR Initiative",
+    role: "Volunteer, School Training & Awareness",
+    points: [
+      "Visit schools to deliver training and awareness sessions through interactive learning.",
+      "Support practical training sessions that contribute to student development.",
+    ],
   },
 ];
+
+const SKILLS = [
+  {
+    title: "Programming",
+    items: ["Python (Advanced)", "C++", "Java", "R", "JavaScript"],
+  },
+  {
+    title: "ML / DL Frameworks",
+    items: [
+      "PyTorch",
+      "TensorFlow",
+      "Scikit-learn",
+      "Hugging Face Transformers",
+      "OpenCV",
+      "NumPy",
+      "Pandas",
+      "Matplotlib",
+    ],
+  },
+  {
+    title: "AI Methods",
+    items: [
+      "CNN",
+      "Vision Transformers",
+      "YOLO",
+      "Transfer Learning",
+      "NLP",
+      "LLMs",
+      "RAG",
+      "AI Agents",
+      "Generative AI",
+    ],
+  },
+  {
+    title: "Web & Deployment",
+    items: ["React", "Tailwind CSS", "HTML / CSS", "Flask", "Django", "Cloud Deployment"],
+  },
+  {
+    title: "Tools",
+    items: ["Git", "GitHub", "Canva", "Microsoft Office"],
+  },
+];
+
+const CERTIFICATIONS = [
+  {
+    name: "Supervised Machine Learning: Regression and Classification",
+    issuer: "Stanford Online",
+  },
+  {
+    name: "AI & Machine Learning Internship (3 months)",
+    issuer: "Eziline Software House Pvt Ltd",
+  },
+  { name: "Natural Language Processing in Python", issuer: "DataCamp" },
+  { name: "Introduction to Python", issuer: "DataCamp" },
+  { name: "The Full Stack", issuer: "Meta, Coursera" },
+  { name: "Foundations: Data, Data, Everywhere", issuer: "Google, Coursera" },
+  {
+    name: "Android App Development",
+    issuer: "Punjab Information Technology Board (PITB)",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/*  Icons                                                              */
+/* ------------------------------------------------------------------ */
+
+const Icon = {
+  mail: (
+    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+    </svg>
+  ),
+  download: (
+    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+    </svg>
+  ),
+  pin: (
+    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+  ),
+  phone: (
+    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+    </svg>
+  ),
+  github: (
+    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+    </svg>
+  ),
+  linkedin: (
+    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
+  ),
+  award: (
+    <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+    </svg>
+  ),
+};
+
+/* ------------------------------------------------------------------ */
+/*  Layout helpers                                                     */
+/* ------------------------------------------------------------------ */
+
+function Section({ id, eyebrow, title, children, alt = false }) {
+  return (
+    <section id={id} className={`scroll-mt-20 py-16 sm:py-20 ${alt ? "bg-paper-alt" : ""}`}>
+      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <div className="mb-10">
+          <p className="text-xs font-semibold tracking-[0.18em] uppercase text-brand mb-2">
+            {eyebrow}
+          </p>
+          <h2 className="font-serif text-3xl sm:text-4xl text-ink">{title}</h2>
+          <div className="mt-4 h-px w-16 bg-brand/60" />
+        </div>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+function Tag({ children }) {
+  return (
+    <span className="inline-block text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-full px-2.5 py-1">
+      {children}
+    </span>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Navbar                                                             */
+/* ------------------------------------------------------------------ */
 
 function Navbar({ active }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-    setMobileOpen(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const go = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    setOpen(false);
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-bg/95 backdrop-blur-xl border-b border-slate-700/40 shadow-lg shadow-black/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
-        <div className="flex items-center min-w-0">
-          <div className="flex flex-col leading-tight">
-            <h1 className="text-lg sm:text-2xl font-bold tracking-tight">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-300 to-cyan-400 navbar-brand-gradient">
-                Muhammad Hasnat
-              </span>
-            </h1>
-            <span className="text-slate-400 text-xs sm:text-sm font-medium tracking-wide">
-              Full Stack Developer
-            </span>
-          </div>
-        </div>
-        <div className="hidden md:flex items-center gap-1 lg:gap-2">
-          {NAV_LINKS.map((link) => (
+    <nav
+      className={`fixed top-0 inset-x-0 z-50 transition-all ${
+        scrolled || open
+          ? "bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+        <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="font-serif text-lg text-ink">
+          Muhammad Hasnat
+        </button>
+        <div className="hidden lg:flex items-center gap-1">
+          {NAV_LINKS.map((l) => (
             <button
-              key={link.id}
-              onClick={() => scrollTo(link.id)}
-              className={`group relative px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
-                active === link.id
-                  ? "text-accent"
-                  : "text-slate-300 hover:text-white hover:bg-white/5"
+              key={l.id}
+              onClick={() => go(l.id)}
+              className={`px-3 py-2 text-sm rounded-md transition-colors ${
+                active === l.id ? "text-brand font-semibold" : "text-slate-600 hover:text-ink"
               }`}
             >
-              {link.label}
-              <span
-                className={`absolute bottom-1 left-1/2 -translate-x-1/2 h-0.5 rounded-full transition-all duration-300 ${
-                  active === link.id
-                    ? "w-8 bg-accent opacity-100"
-                    : "w-0 bg-accent/60 opacity-0 group-hover:w-6 group-hover:opacity-100"
-                }`}
-              />
+              {l.label}
             </button>
           ))}
+          <a
+            href={PROFILE.cv}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-3 inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-brand rounded-md hover:bg-brand-dark transition-colors"
+          >
+            CV
+          </a>
         </div>
         <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden p-2 text-slate-300 hover:text-accent transition"
+          onClick={() => setOpen(!open)}
+          className="lg:hidden p-2 text-slate-700"
           aria-label="Toggle menu"
         >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            {mobileOpen ? (
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            {open ? (
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             ) : (
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
@@ -173,630 +419,439 @@ function Navbar({ active }) {
           </svg>
         </button>
       </div>
-      {/* Mobile menu */}
-      <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ${
-          mobileOpen ? "max-h-80 opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
-        <div className="px-4 py-4 space-y-1 bg-bg/98 border-t border-slate-700/40">
-          {NAV_LINKS.map((link) => (
+      {open && (
+        <div className="lg:hidden border-t border-slate-200 bg-white px-5 py-3 space-y-1">
+          {NAV_LINKS.map((l) => (
             <button
-              key={link.id}
-              onClick={() => scrollTo(link.id)}
-              className={`block w-full text-left py-3 px-4 rounded-lg text-sm font-medium transition ${
-                active === link.id
-                  ? "bg-accent/10 text-accent"
-                  : "text-slate-300 hover:bg-slate-800"
+              key={l.id}
+              onClick={() => go(l.id)}
+              className={`block w-full text-left px-3 py-2.5 rounded-md text-sm ${
+                active === l.id ? "bg-brand/10 text-brand font-semibold" : "text-slate-700"
               }`}
             >
-              {link.label}
+              {l.label}
             </button>
           ))}
+          <a
+            href={PROFILE.cv}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block px-3 py-2.5 rounded-md text-sm font-semibold text-brand"
+          >
+            Download CV
+          </a>
         </div>
-      </div>
+      )}
     </nav>
   );
 }
 
-function ProfileImage() {
-  const [imgError, setImgError] = useState(false);
-  return imgError ? (
-    <div className="w-full h-full bg-gradient-to-br from-slate-600 to-slate-800 flex items-center justify-center text-4xl sm:text-5xl md:text-6xl font-bold text-accent">
-      MH
-    </div>
-  ) : (
+/* ------------------------------------------------------------------ */
+/*  Hero                                                               */
+/* ------------------------------------------------------------------ */
+
+function ProfilePhoto() {
+  const [err, setErr] = useState(false);
+  if (err)
+    return (
+      <div className="w-full h-full flex items-center justify-center bg-brand/10 text-brand font-serif text-5xl">
+        MH
+      </div>
+    );
+  return (
     <img
       src="/profile.jpg"
       alt="Muhammad Hasnat"
-      className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
-      onError={() => setImgError(true)}
+      className="w-full h-full object-cover"
+      onError={() => setErr(true)}
     />
   );
 }
 
-function HeroSection() {
-  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
-  const [hasMoved, setHasMoved] = useState(false);
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setCursorPos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-    if (!hasMoved) setHasMoved(true);
-  };
-
+function Hero() {
   return (
-    <section
-      id="home"
-      className="min-h-screen flex items-center justify-center pt-24 sm:pt-20 px-4 sm:px-6 md:px-8 relative overflow-hidden"
-      onMouseMove={handleMouseMove}
-    >
-      {/* Static background glowing circles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="glow-circle w-96 h-96 bg-accent/20 top-20 right-20"></div>
-        <div className="glow-circle w-80 h-80 bg-blue-500/10 top-40 left-10"></div>
-      </div>
+    <header className="pt-28 sm:pt-32 pb-16 sm:pb-20 bg-gradient-to-b from-paper-alt to-paper border-b border-slate-200">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 grid md:grid-cols-[auto,1fr] gap-10 items-center">
+        <div className="mx-auto md:mx-0 w-44 h-44 sm:w-52 sm:h-52 rounded-full overflow-hidden ring-4 ring-white shadow-xl shadow-slate-300/60">
+          <ProfilePhoto />
+        </div>
 
-      {/* Cursor-follow glow */}
-      <div
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
-          hasMoved ? "opacity-100" : "opacity-0"
-        }`}
-        style={{
-          background: `radial-gradient(500px circle at ${cursorPos.x}px ${cursorPos.y}px, rgba(56, 189, 248, 0.18), transparent 65%)`,
-          mixBlendMode: "screen",
-        }}
-      />
-
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center relative z-10">
-        {/* Left Column - Text Content */}
-        <div className="space-y-4 sm:space-y-6 text-center md:text-left">
-          <p className="text-base sm:text-lg md:text-xl text-slate-300 fade-in-up">
-            Hello, I&apos;m a
-          </p>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-            <span className="text-white">Software </span>
-            <span className="text-accent">Engineer</span>
+        <div className="text-center md:text-left">
+          <h1 className="font-serif text-4xl sm:text-5xl text-ink leading-tight">
+            {PROFILE.name}
           </h1>
-          <p className="text-lg md:text-xl text-slate-300">
-            I build{" "}
-            <span className="text-accent underline decoration-accent/50">
-              solutions
-            </span>{" "}
-            for tech and business.
-          </p>
-          <p className="text-sm md:text-base text-slate-400 max-w-xl mx-auto md:mx-0 leading-relaxed">
-            With a strong understanding of algorithms, problem-solving, and
-            software development. I love creating practical solutions and
-            constantly improving my skills to deliver meaningful projects.
+          <p className="mt-2 text-lg text-brand font-medium">{PROFILE.role}</p>
+          <p className="mt-1 text-slate-600 inline-flex items-center gap-1.5">
+            {Icon.pin} {PROFILE.affiliation}
           </p>
 
-          {/* Social Media Icons - GitHub & LinkedIn */}
-          <div className="flex items-center justify-center md:justify-start gap-4 pt-4">
-            {SOCIAL_LINKS.map((social) => (
-              <a
-                key={social.name}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-11 h-11 rounded-xl bg-slate-800/50 border border-slate-700/50 flex items-center justify-center text-white hover:border-accent/60 hover:bg-accent/10 hover:scale-110 transition-all duration-300"
-                aria-label={social.name}
-              >
-                {social.icon}
-              </a>
-            ))}
-          </div>
+          <p className="mt-5 text-slate-700 leading-relaxed max-w-2xl">
+            I am a 7th-semester BS Software Engineering student (CGPA 3.92) working on
+            machine learning and deep learning, mainly computer vision for medical images.
+            I have four abstracts published at GSTMC-26, one of which won 3rd position.
+            I am looking for graduate research positions where I can keep working on
+            these problems.
+          </p>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3 sm:gap-4 pt-4">
-            <button className="px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg border-2 border-accent text-accent font-medium hover:bg-accent/10 hover:scale-105 transition-all duration-200 flex items-center gap-2">
-              Resume
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                />
-              </svg>
-            </button>
-            <button
-              onClick={() => {
-                document
-                  .getElementById("portfolio")
-                  ?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-slate-800/50 border border-slate-700/50 text-white font-medium hover:bg-slate-800 hover:border-slate-600 hover:scale-105 transition-all duration-200 flex items-center gap-2"
+          <div className="mt-7 flex flex-wrap justify-center md:justify-start gap-3">
+            <a
+              href={PROFILE.cv}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-brand text-white font-semibold text-sm hover:bg-brand-dark transition-colors"
             >
-              View Projects
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        {/* Right Column - Profile Image with Premium Ring */}
-        <div className="flex items-center justify-center relative order-first md:order-last">
-          <div className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80">
-            {/* Soft outer glow */}
-            <div className="profile-ring-glow" />
-            {/* Animated gradient ring */}
-            <div className="profile-ring w-full h-full">
-              <div className="profile-ring-inner w-full h-full">
-                <div className="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-slate-700 to-slate-900">
-                  <ProfileImage />
-                </div>
-              </div>
-            </div>
+              {Icon.download} Download CV
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-slate-300 bg-white text-ink font-semibold text-sm hover:border-brand hover:text-brand transition-colors"
+            >
+              {Icon.mail} Email me
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-md border border-slate-300 bg-white text-slate-700 hover:border-brand hover:text-brand transition-colors"
+            >
+              {Icon.linkedin}
+            </a>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-md border border-slate-300 bg-white text-slate-700 hover:border-brand hover:text-brand transition-colors"
+            >
+              {Icon.github}
+            </a>
           </div>
         </div>
       </div>
-    </section>
+
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 mt-12">
+        <dl className="grid grid-cols-2 sm:grid-cols-4 rounded-xl border border-slate-200 bg-white divide-x divide-y sm:divide-y-0 divide-slate-200 overflow-hidden">
+          {HIGHLIGHTS.map((h) => (
+            <div key={h.label} className="p-5 text-center">
+              <dt className="sr-only">{h.label}</dt>
+              <dd className="font-serif text-3xl text-ink">{h.value}</dd>
+              <dd className="mt-1 text-xs uppercase tracking-wider text-slate-500">{h.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </header>
   );
 }
 
-function AboutSection() {
+/* ------------------------------------------------------------------ */
+/*  Sections                                                           */
+/* ------------------------------------------------------------------ */
+
+function About() {
   return (
-    <section
-      id="about"
-      className="min-h-screen flex items-center justify-center px-4 sm:px-6 md:px-8 py-16 sm:py-20"
-    >
-      <div className="max-w-6xl mx-auto space-y-10">
-        <h2 className="text-3xl md:text-4xl font-bold text-white text-center">
-          About Me
-        </h2>
+    <Section id="about" eyebrow="Profile" title="About">
+      <div className="grid md:grid-cols-[1.6fr,1fr] gap-10">
+        <div className="space-y-4 text-slate-700 leading-relaxed">
+          <p>
+            I study Software Engineering at Kohsar University Murree. My main interest is
+            artificial intelligence, especially machine learning, deep learning and computer
+            vision.
+          </p>
+          <p>
+            I have built and evaluated classical models such as Random Forest and Decision
+            Tree, and deep models including CNNs, YOLO, DeepForest and Vision Transformers
+            for image classification and object detection. Most of my research so far is on
+            medical image analysis and secure, explainable ML, and I report results on
+            held-out test sets.
+          </p>
+          <p>
+            I work mainly in Python with PyTorch, TensorFlow and scikit-learn. I am now
+            learning about large language models, retrieval-augmented generation and AI
+            agents.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-          {/* Left Column */}
-          <div className="space-y-6 text-slate-300 leading-relaxed">
-            <p className="text-base md:text-lg">
-              Hello, I&apos;m{" "}
-              <span className="bg-gradient-to-r from-accent via-emerald-400 to-teal-400 bg-clip-text text-transparent font-bold text-lg md:text-xl">
-                Muhammad Hasnat
-              </span>
-              , a scholar of computer science and programmer with a passion for solving real-world problems. I&apos;m currently pursuing my degree in Software Engineering and honing my programming skills through personal projects and internships.
-            </p>
-
-            <div>
-              <h3 className="text-lg md:text-xl font-bold text-accent mb-3">
-                Education & Training
-              </h3>
-              <div className="bg-slate-800/40 border border-slate-700/50 rounded-lg p-4">
-                <h4 className="text-base font-semibold text-white mb-1">
-                  Bachelor of Science in Software Engineering
-                </h4>
-                <p className="text-slate-300">Kohsar University Murree</p>
-                <p className="text-slate-400 text-sm mt-1">Expected 2027</p>
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-lg md:text-xl font-bold text-accent mb-3">
-                Mission Statement
-              </h3>
-              <div className="bg-slate-800/40 border border-slate-700/50 rounded-lg p-4">
-                <p className="text-slate-300">
-                  My mission is to use my skills and creativity to deliver innovative tech solutions that exceed client expectations and enhance the digital world. I&apos;m dedicated to continuous learning, always looking for new challenges and opportunities to grow.
-                </p>
-              </div>
-            </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-6">
+          <h3 className="text-xs font-semibold tracking-[0.18em] uppercase text-slate-500 mb-4">
+            Education
+          </h3>
+          <p className="font-serif text-lg text-ink leading-snug">
+            BS Software Engineering
+          </p>
+          <p className="text-slate-700">Kohsar University Murree (KUM)</p>
+          <p className="text-sm text-slate-500 mt-1">Murree, Pakistan · Aug 2023 – Present</p>
+          <div className="mt-4 inline-flex items-baseline gap-2 rounded-md bg-brand/10 px-3 py-1.5">
+            <span className="text-sm text-slate-600">CGPA</span>
+            <span className="font-semibold text-brand">3.92 / 4.00</span>
           </div>
+          <div className="mt-6 pt-5 border-t border-slate-200 space-y-1 text-sm text-slate-600">
+            <p><span className="font-medium text-ink">Languages:</span> English, Urdu</p>
+            <p><span className="font-medium text-ink">Interests:</span> AI & technology, environmental activism, cricket</p>
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+}
 
-          {/* Right Column - Skills & Expertise */}
-          <div>
-            <h3 className="text-lg md:text-xl font-bold text-accent mb-4">
-              Skills & Expertise
+function Research() {
+  return (
+    <Section id="research" eyebrow="What I work on" title="Research Interests" alt>
+      <div className="grid sm:grid-cols-2 gap-5">
+        {RESEARCH_AREAS.map((r, i) => (
+          <div key={r.title} className="rounded-xl border border-slate-200 bg-white p-6">
+            <span className="font-serif text-brand text-sm">0{i + 1}</span>
+            <h3 className="mt-1 font-semibold text-ink text-lg">{r.title}</h3>
+            <p className="mt-2 text-slate-600 text-sm leading-relaxed">{r.text}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-8 flex flex-wrap gap-2">
+        {INTEREST_TAGS.map((t) => (
+          <Tag key={t}>{t}</Tag>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function Publications() {
+  return (
+    <Section id="publications" eyebrow="Peer-reviewed abstracts" title="Publications">
+      <ol className="space-y-6">
+        {PUBLICATIONS.map((p, i) => (
+          <li key={p.title} className="grid grid-cols-[2.25rem,1fr] gap-3">
+            <span className="font-serif text-xl text-slate-400 pt-0.5">[{i + 1}]</span>
+            <article className="rounded-xl border border-slate-200 bg-white p-6 hover:border-brand/40 transition-colors">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span className="text-xs font-semibold text-brand bg-brand/10 rounded px-2 py-0.5">
+                  {p.venue}
+                </span>
+                <span className="text-xs text-slate-500">{p.type}</span>
+                {p.award && (
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-800 bg-amber-100 rounded px-2 py-0.5">
+                    {Icon.award} {p.award}
+                  </span>
+                )}
+              </div>
+              <h3 className="font-serif text-lg sm:text-xl text-ink leading-snug">{p.title}</h3>
+              <p className="mt-3 text-slate-700 text-sm leading-relaxed">{p.summary}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                {p.metrics.map((m) => (
+                  <span key={m} className="text-xs font-semibold text-ink bg-slate-100 rounded px-2 py-1">
+                    {m}
+                  </span>
+                ))}
+                <span className="mx-1 h-4 w-px bg-slate-200" />
+                {p.tags.map((t) => (
+                  <Tag key={t}>{t}</Tag>
+                ))}
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
+
+function Projects() {
+  return (
+    <Section id="projects" eyebrow="Selected work" title="Projects" alt>
+      <div className="space-y-12">
+        {PROJECT_GROUPS.map((g) => (
+          <div key={g.group}>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-4">
+              {g.group}
             </h3>
-            <div className="space-y-4">
-              {SKILL_ITEMS.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start gap-4 bg-slate-800/40 border border-slate-700/50 rounded-lg p-4 hover:border-accent/30 transition-colors"
-                >
-                  <span className="mt-0.5">{item.icon}</span>
-                  <p className="text-slate-300 text-sm md:text-base">{item.text}</p>
+            <div className="grid md:grid-cols-2 gap-5">
+              {g.items.map((p) => (
+                <div key={p.title} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6">
+                  <h4 className="font-semibold text-ink text-lg">{p.title}</h4>
+                  <ul className="mt-3 space-y-2 text-sm text-slate-600 leading-relaxed flex-1">
+                    {p.points.map((pt) => (
+                      <li key={pt} className="flex gap-2">
+                        <span className="mt-2 h-1 w-1 rounded-full bg-brand flex-shrink-0" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {p.tech.map((t) => (
+                      <Tag key={t}>{t}</Tag>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
-        </div>
+        ))}
       </div>
-    </section>
+      <p className="mt-10 text-sm text-slate-600">
+        More code is on{" "}
+        <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="text-brand font-medium underline underline-offset-2">
+          GitHub
+        </a>
+        .
+      </p>
+    </Section>
   );
 }
 
-function TechStackSection() {
-  const [expanded, setExpanded] = useState(null);
-  const [animating, setAnimating] = useState(false);
-
-  const toggleExpand = (id) => {
-    if (animating) return;
-    if (expanded === id) {
-      setExpanded(null);
-      return;
-    }
-    setAnimating(true);
-    setExpanded(id);
-    setTimeout(() => setAnimating(false), 400);
-  };
-
+function Leadership() {
   return (
-    <section
-      id="tech-stack"
-      className="min-h-screen flex items-center justify-center px-4 sm:px-6 md:px-8 py-16 sm:py-20"
-    >
-      <div className="max-w-6xl mx-auto space-y-8">
-        <div className="text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-3">
-            <span className="text-white">Tech </span>
-            <span className="bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">
-              Stack
-            </span>
-          </h2>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700/50 text-slate-300 text-sm">
-            <span className="text-accent">{"</>"}</span> Technologies I Use
+    <Section id="experience" eyebrow="Beyond the lab" title="Leadership & Service">
+      <div className="relative border-l border-slate-200 ml-2 space-y-8">
+        {LEADERSHIP.map((l) => (
+          <div key={l.org} className="relative pl-8">
+            <span className="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-white border-2 border-brand" />
+            <h3 className="font-semibold text-ink text-lg">{l.role}</h3>
+            <p className="text-brand text-sm font-medium">{l.org}</p>
+            <ul className="mt-3 space-y-1.5 text-sm text-slate-600 leading-relaxed">
+              {l.points.map((pt) => (
+                <li key={pt} className="flex gap-2">
+                  <span className="mt-2 h-1 w-1 rounded-full bg-slate-400 flex-shrink-0" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-stretch auto-rows-fr">
-          {TECH_CATEGORIES.map((category) => (
-            <div
-              key={category.id}
-              className={`${category.color} relative h-full rounded-2xl p-4 sm:p-6 cursor-pointer transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] hover:shadow-xl hover:shadow-black/25 border border-white/10 ${
-                expanded === category.id ? "ring-2 ring-white/30" : ""
-              }`}
-              onClick={() => toggleExpand(category.id)}
-            >
-              <div className="flex items-center justify-between relative z-10">
-                <div className="flex items-center gap-4">
-                  <span className="text-2xl">{category.icon}</span>
-                  <h3 className="text-lg font-bold text-white">
-                    {category.title}
-                  </h3>
-                </div>
-                <svg
-                  className={`w-5 h-5 text-white transition-transform duration-300 ${
-                    expanded === category.id ? "rotate-180" : ""
-                  }`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-              </div>
-
-              <div
-                className={`overflow-hidden transition-all duration-300 ease-out relative z-10 ${
-                  expanded === category.id
-                    ? "max-h-96 opacity-100 mt-4 pt-4 border-t border-white/20"
-                    : "max-h-0 opacity-0 mt-0 pt-0"
-                }`}
-              >
-                <ul className="grid grid-cols-2 gap-2 tech-stack-list">
-                  {category.technologies.map((tech, idx) => (
-                    <li
-                      key={idx}
-                      className="text-sm text-white/90 bg-white/10 rounded px-3 py-2 tech-item"
-                      style={{ animationDelay: `${idx * 70}ms` }}
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* subtle inner highlight */}
-              <div className="pointer-events-none absolute inset-0 opacity-0 hover:opacity-80 transition-opacity duration-500" style={{ background: "radial-gradient(circle at top left, rgba(255,255,255,0.22), transparent 55%)" }} />
-            </div>
-          ))}
-        </div>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }
 
-function PortfolioSection() {
+function Skills() {
   return (
-    <section
-      id="portfolio"
-      className="min-h-screen flex items-center justify-center px-4 sm:px-6 md:px-8 py-16 sm:py-20"
-    >
-      <div className="max-w-6xl mx-auto space-y-8">
-        <div className="text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Portfolio
-          </h2>
-          <p className="text-slate-400 text-lg">My recent projects</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {PROJECTS.map((project, idx) => (
-            <div
-              key={idx}
-              className="bg-slate-800/50 border border-slate-700/50 rounded-xl overflow-hidden hover:border-accent/50 transition-all duration-300 hover:scale-[1.02] group"
-            >
-              <div className="h-48 bg-slate-700/50 relative overflow-hidden">
-                {project.image ? (
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-slate-400">
-                    <svg className="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                )}
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-white mb-2">{project.title}</h3>
-                <p className="text-slate-400 text-sm mb-4">{project.description}</p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.technologies.map((tech, techIdx) => (
-                    <span
-                      key={techIdx}
-                      className="text-xs bg-accent/20 text-accent px-2 py-1 rounded"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex gap-3">
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-slate-300 hover:text-accent transition text-sm"
-                    >
-                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                      </svg>
-                      GitHub
-                    </a>
-                  )}
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-slate-300 hover:text-accent transition text-sm"
-                    >
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                      </svg>
-                      Live Demo
-                    </a>
-                  )}
-                </div>
+    <Section id="skills" eyebrow="Toolkit" title="Skills & Certifications" alt>
+      <div className="grid lg:grid-cols-[1.3fr,1fr] gap-10">
+        <div className="space-y-6">
+          {SKILLS.map((s) => (
+            <div key={s.title}>
+              <h3 className="text-sm font-semibold text-ink mb-2">{s.title}</h3>
+              <div className="flex flex-wrap gap-2">
+                {s.items.map((i) => (
+                  <Tag key={i}>{i}</Tag>
+                ))}
               </div>
             </div>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
 
-function ContactSection() {
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    message: "",
-  });
-  const [status, setStatus] = useState("");
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setStatus("Sending...");
-
-    const mailtoLink = `mailto:muhammadhasnat75@gmail.com?subject=Contact from Portfolio - ${formData.firstName} ${formData.lastName}&body=${encodeURIComponent(
-      `Name: ${formData.firstName} ${formData.lastName}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    )}`;
-
-    window.location.href = mailtoLink;
-    setStatus("Opened!");
-    setTimeout(() => {
-      setFormData({ firstName: "", lastName: "", email: "", message: "" });
-      setStatus("");
-    }, 1500);
-  };
-
-  const year = new Date().getFullYear();
-
-  return (
-    <section
-      id="contact"
-      className="min-h-screen flex flex-col px-4 sm:px-6 md:px-8 py-16 sm:py-20"
-    >
-      <div className="max-w-2xl mx-auto flex-1 w-full">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-10 text-left">
-          Contact
-        </h2>
-
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="border-b border-slate-600 pb-2 focus-within:border-accent transition-colors">
-              <input
-                type="text"
-                name="firstName"
-                value={formData.firstName}
-                onChange={handleChange}
-                required
-                placeholder="First name"
-                className="w-full bg-transparent text-white placeholder-slate-500 outline-none"
-              />
-            </div>
-            <div className="border-b border-slate-600 pb-2 focus-within:border-accent transition-colors">
-              <input
-                type="text"
-                name="lastName"
-                value={formData.lastName}
-                onChange={handleChange}
-                required
-                placeholder="Last name"
-                className="w-full bg-transparent text-white placeholder-slate-500 outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="border-b border-slate-600 pb-2 focus-within:border-accent transition-colors">
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              placeholder="Email address"
-              className="w-full bg-transparent text-white placeholder-slate-500 outline-none"
-            />
-          </div>
-
-          <div className="border-b border-slate-600 pb-2 focus-within:border-accent transition-colors">
-            <textarea
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              required
-              rows="5"
-              placeholder="Message"
-              className="w-full bg-transparent text-white placeholder-slate-500 outline-none resize-none"
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="px-8 py-3 bg-accent text-slate-900 font-semibold rounded hover:bg-accent/90 transition text-left"
-          >
-            {status || "Submit"}
-          </button>
-        </form>
-      </div>
-              {/* Hire Me Section */}
-        <div className="mt-12 p-8 bg-gradient-to-br from-slate-800/60 to-slate-900/60 border border-slate-700/50 rounded-xl">
-          <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-            Hire me!
+        <div className="rounded-xl border border-slate-200 bg-white p-6">
+          <h3 className="text-xs font-semibold tracking-[0.18em] uppercase text-slate-500 mb-4">
+            Certifications & Training
           </h3>
-          <p className="text-slate-300 leading-relaxed mb-6">
-            Let&apos;s Build Something Amazing Together I&apos;m always open to exciting opportunities and collaborations. Whether you&apos;re looking for a modern website, a responsive UI, or a long-term developer for your team — I&apos;m ready to help bring your vision to life. Let&apos;s connect and turn your idea into reality!
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <a
-              href="/CV.pdf"
-              download="CV.pdf"
-              className="px-6 py-3 bg-accent text-slate-900 font-semibold rounded hover:bg-accent/90 transition text-center flex items-center justify-center gap-2"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              Download CV
-            </a>
-            <a
-              href="https://wa.me/03128595061"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 bg-green-600 text-white font-semibold rounded hover:bg-green-700 transition text-center flex items-center justify-center gap-2"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-              </svg>
-              Contact Me
-            </a>
-          </div>
+          <ul className="divide-y divide-slate-100">
+            {CERTIFICATIONS.map((c) => (
+              <li key={c.name} className="py-3 first:pt-0 last:pb-0">
+                <p className="text-sm font-medium text-ink leading-snug">{c.name}</p>
+                <p className="text-xs text-slate-500 mt-0.5">{c.issuer}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-      {/* Footer - Contact section ke andar */}
-      <footer className="mt-16 md:mt-24 pt-8 border-t border-slate-800 text-center">
-        <p className="text-slate-500 text-sm">
-          © {year}{" "}
-          <span className="text-accent font-medium">Muhammad Hasnat</span>. All
-          rights reserved.
-        </p>
-        <div className="flex justify-center gap-4 mt-4">
-          {SOCIAL_LINKS.map((social) => (
-            <a
-              key={social.name}
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-500 hover:text-accent transition"
-              aria-label={social.name}
-            >
-              {social.icon}
-            </a>
-          ))}
-        </div>
-      </footer>
-    </section>
+      </div>
+    </Section>
   );
 }
+
+function Contact() {
+  const rows = [
+    { icon: Icon.mail, label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}` },
+    { icon: Icon.phone, label: "Phone / WhatsApp", value: PROFILE.phone, href: PROFILE.whatsapp },
+    { icon: Icon.linkedin, label: "LinkedIn", value: "muhammad-hasnat-6053b02a7", href: PROFILE.linkedin },
+    { icon: Icon.github, label: "GitHub", value: "MUHAMMADHASSNAT", href: PROFILE.github },
+    { icon: Icon.pin, label: "Location", value: "Murree, Rawalpindi, Pakistan" },
+  ];
+
+  return (
+    <Section id="contact" eyebrow="Get in touch" title="Contact">
+      <div className="grid md:grid-cols-[1fr,1.2fr] gap-10 items-start">
+        <p className="text-slate-700 leading-relaxed">
+          I am open to graduate research positions and research collaborations in machine
+          learning, computer vision and medical image analysis. Email is the best way to
+          reach me, and I usually reply within a day.
+        </p>
+        <ul className="rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
+          {rows.map((r) => {
+            const inner = (
+              <>
+                <span className="text-brand">{r.icon}</span>
+                <span className="w-36 text-xs uppercase tracking-wider text-slate-500">{r.label}</span>
+                <span className="text-sm text-ink break-all">{r.value}</span>
+              </>
+            );
+            return (
+              <li key={r.label}>
+                {r.href ? (
+                  <a
+                    href={r.href}
+                    target={r.href.startsWith("http") ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 px-5 py-4 hover:bg-slate-50 transition-colors"
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  <div className="flex items-center gap-3 px-5 py-4">{inner}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </Section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
+      © {new Date().getFullYear()} Muhammad Hasnat · Kohsar University Murree
+    </footer>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  App                                                                */
+/* ------------------------------------------------------------------ */
 
 export default function App() {
-  const [active, setActive] = useState("home");
+  const [active, setActive] = useState("");
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPos = window.scrollY + 100;
-      let current = "home";
-
-      NAV_LINKS.forEach((link) => {
-        const el = document.getElementById(link.id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            current = link.id;
-          }
-        }
+    const onScroll = () => {
+      const pos = window.scrollY + 120;
+      let current = "";
+      NAV_LINKS.forEach(({ id }) => {
+        const el = document.getElementById(id);
+        if (el && pos >= el.offsetTop) current = id;
       });
-
       setActive(current);
     };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <div className="min-h-screen bg-bg text-white relative">
+    <div className="min-h-screen bg-paper text-slate-800">
       <Navbar active={active} />
-      <HeroSection />
-      <AboutSection />
-      <TechStackSection />
-      <PortfolioSection />
-      <ContactSection />
+      <Hero />
+      <main>
+        <About />
+        <Research />
+        <Publications />
+        <Projects />
+        <Leadership />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   );
 }
